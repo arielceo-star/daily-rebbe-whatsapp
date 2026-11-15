@@ -87,12 +87,12 @@ def send_whatsapp(message):
 if __name__ == "__main__":
     message_type = os.environ.get("MESSAGE_TYPE", "letter")
     if message_type == "auto":
-        # 08:00 IL slot triggered daily by cron-job.org — zugiyut, never on
-        # Shabbat (Motzaei Shabbat comes via its own cron with explicit type).
-        if datetime.datetime.now(datetime.timezone.utc).weekday() == 5:
-            print("Shabbat - skipping send")
-            sys.exit(0)
-        message_type = "zugiyut"
+        # 15.11.2026: the daily zugiyut message moved to the secretary
+        # (crm-coach, src/worker/daily.ts): at 12:00 she sends it to Ariel
+        # for approval and then posts it to his two WhatsApp groups. The
+        # 08:00 cron-job.org dispatch still arrives here - do nothing.
+        print("Zugiyut moved to crm-coach secretary - skipping")
+        sys.exit(0)
     if message_type == "zugiyut":
         msg = build_zugiyut_message()
     else:
